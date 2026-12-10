@@ -1,294 +1,290 @@
-# KDE-Rounded-Corners
+<div align="center">
 
-This effect rounds the corners of your windows and adds an outline around them without much affecting the performance of the KDE Plasma desktop (see [#49](https://github.com/matinlotfali/KDE-Rounded-Corners/pull/49) and [#50](https://github.com/matinlotfali/KDE-Rounded-Corners/issues/50)).
+# ◢ KDE&nbsp;Rounded&nbsp;Corners ◣
 
-This effect started as a fork of [shapecorners](https://sourceforge.net/projects/shapecorners/) with some additional contributions in [Alex47's project](https://github.com/alex47/KDE-Rounded-Corners), then optimized and reimplemented using shaders with influences from the [invert effect](https://github.com/KDE/kwin/tree/master/src/plugins/invert).
+### Rounded corners, neon outlines and **animated, music‑reactive window borders** for KDE Plasma 6
 
-This effect is maintained on KDE Plasma 6 desktop in various Linux distros ([See tests](#tested-on)).
-<br>[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png)](https://www.buymeacoffee.com/matinlotfali)
+<br>
 
-<img width="666" alt="image" src="https://github.com/user-attachments/assets/eb798ead-a8d7-43d1-88fa-24241aa5f33f" />
+[![Plasma 6](https://img.shields.io/badge/KDE%20Plasma-6-1d99f3?style=for-the-badge&logo=kde&logoColor=white&labelColor=0d0221)](https://kde.org/plasma-desktop/)
+[![Qt 6](https://img.shields.io/badge/Qt-6-41cd52?style=for-the-badge&logo=qt&logoColor=white&labelColor=0d0221)](https://www.qt.io/)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-00599c?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=0d0221)](https://isocpp.org/)
+[![GLSL](https://img.shields.io/badge/GLSL-shaders-5586a4?style=for-the-badge&logo=opengl&logoColor=white&labelColor=0d0221)](https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language)
 
-## Tested configurations + Download links (.deb, .rpm)
-* ![Wayland](https://img.shields.io/badge/Wayland-supported-green?logo=wayland) ![Wayland](https://img.shields.io/badge/X11-supported-green?logo=X.org)
-- [![Kubuntu 26.04](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/kubuntu2604.yml?label=Kubuntu%2026.04&logo=kubuntu&branch=master)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/kubuntu2604.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.6-blue)
-  [![](https://img.shields.io/badge/Launchpad%20PPA-orange?logo=launchpad&logoColor=white)](https://launchpad.net/~matinlotfali/+archive/ubuntu/kde-rounded-corners)
-- [![Debian 13 Trixie](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/debian13.yml?branch=master&label=Debian%2013&logo=debian)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/debian13.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.3-lightblue)
-  [![](https://img.shields.io/sourceforge/dm/kde-rounded-corners/nightly%2Fdebian13?label=Download%20%5Bkwin4_effect_shapecorners_debian13.deb%5D)](https://sourceforge.net/projects/kde-rounded-corners/files/nightly/debian13/kwin4_effect_shapecorners_debian13.deb/download)
-- [![Debian Sid](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/debian-sid.yml?branch=master&label=Debian%20Sid%20(Unstable)&logo=debian)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/debian-sid.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.7-darkgreen)
-- [![openSUSE Leap 16](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/leap16.yml?branch=master&label=openSUSE%20Leap%2016&logo=opensuse&logoColor=white)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/leap16.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.4-lightgreen)
-  ![](https://img.shields.io/badge/Copr-gray)[![Copr build status](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners/package/kwin-effect-roundcorners/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners/package/kwin-effect-roundcorners/)
-- [![openSUSE Tumbleweed](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/tumbleweed.yml?branch=master&label=openSUSE%20Tumbleweed&logo=opensuse&logoColor=white)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/tumbleweed.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.8-blueviolet)
-  ![](https://img.shields.io/badge/Copr-gray)[![Copr build status](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners/package/kwin-effect-roundcorners/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners/package/kwin-effect-roundcorners/)
-- [![Fedora 45](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/fedora.yml?branch=master&label=Fedora%2045&logo=fedora&logoColor=white)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/fedora.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.8-blueviolet)
-  ![](https://img.shields.io/badge/Copr-gray)[![Copr build status](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners/package/kwin-effect-roundcorners/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners/package/kwin-effect-roundcorners/)
-- [![Fedora Rawhide](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/fedora-rawhide.yml?branch=master&label=Fedora%20Rawhide&logo=fedora&logoColor=white)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/fedora-rawhide.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.8-blueviolet)
-  ![](https://img.shields.io/badge/Copr-gray)[![Copr build status](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners/package/kwin-effect-roundcorners/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners/package/kwin-effect-roundcorners/)
-- [![Arch](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/arch.yml?branch=master&label=Arch%20Linux&logo=archlinux&logoColor=white)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/arch.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.8-blueviolet)
-  [![](https://img.shields.io/aur/maintainer/kwin-effect-rounded-corners-git?label=AUR%20Maintainer)](https://aur.archlinux.org/packages/kwin-effect-rounded-corners-git)
-  [![](https://img.shields.io/aur/votes/kwin-effect-rounded-corners-git?label=AUR%20Votes)](https://aur.archlinux.org/packages/kwin-effect-rounded-corners-git)
-  [![](https://img.shields.io/aur/popularity/kwin-effect-rounded-corners-git?label=AUR%20Popularity)](https://aur.archlinux.org/packages/kwin-effect-rounded-corners-git)
-- [![KDE Neon (Stable)](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/neon.yml?branch=master&label=KDE%20Neon%20%28Stable%29&logo=kde&logoColor=white)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/neon.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.8-blueviolet)
-  [![](https://img.shields.io/badge/Launchpad%20PPA-orange?logo=launchpad&logoColor=white)](https://launchpad.net/~matinlotfali/+archive/ubuntu/kde-rounded-corners)
-- [![KDE Neon (Unstable)](https://img.shields.io/github/actions/workflow/status/matinlotfali/KDE-Rounded-Corners/neon-unstable.yml?branch=master&label=KDE%20Neon%20%28Unstable%29&logo=kde&logoColor=white)](https://github.com/matinlotfali/KDE-Rounded-Corners/actions/workflows/neon-unstable.yml)
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  ![](https://img.shields.io/badge/Plasma-6.8-blueviolet)
+[![Wayland](https://img.shields.io/badge/Wayland-supported-00f0ff?style=for-the-badge&logo=wayland&logoColor=white&labelColor=0d0221)](#-build-from-source)
+[![X11](https://img.shields.io/badge/X11-supported-ff2d95?style=for-the-badge&logo=xdotorg&logoColor=white&labelColor=0d0221)](#building-for-x11)
+[![cava](https://img.shields.io/badge/music-cava%20reactive-b026ff?style=for-the-badge&logo=musicbrainz&logoColor=white&labelColor=0d0221)](#-music-reactive-mode-cava)
 
-# Contributions:
+[![License](https://img.shields.io/github/license/SuicideFromVenus/KDE-Rounded-Corners?style=for-the-badge&color=ff2d95&labelColor=0d0221)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/SuicideFromVenus/KDE-Rounded-Corners?style=for-the-badge&logo=github&color=00f0ff&labelColor=0d0221)](https://github.com/SuicideFromVenus/KDE-Rounded-Corners/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/SuicideFromVenus/KDE-Rounded-Corners?style=for-the-badge&color=b026ff&labelColor=0d0221)](https://github.com/SuicideFromVenus/KDE-Rounded-Corners/commits/master)
+[![Issues](https://img.shields.io/github/issues/SuicideFromVenus/KDE-Rounded-Corners?style=for-the-badge&color=ff2d95&labelColor=0d0221)](https://github.com/SuicideFromVenus/KDE-Rounded-Corners/issues)
+[![Fork of](https://img.shields.io/badge/fork%20of-matinlotfali%2FKDE--Rounded--Corners-8b949e?style=for-the-badge&logo=github&labelColor=0d0221)](https://github.com/matinlotfali/KDE-Rounded-Corners)
 
-- Compatibility of the effect with other effects like Wobbly windows
-- Compatibility with KWin for Plasma 6
-- Compatibility with HDR in Plasma 6.0
-- Compatibility with split KWin codebase dependency starting version 6.4 - see [#383](https://github.com/matinlotfali/KDE-Rounded-Corners/pull/383)
-- Optimize the effect to render once instead of 5 times - see [#49](https://github.com/matinlotfali/KDE-Rounded-Corners/pull/49)
-- Smooth animation when a window moves to an active state
-- Reimplementation with shaders, including shadows at corners and three outlines
-- Ability to disable the effect when windows get maximized or tiled
-- Cleanups for the plugin logic, remove unneeded dependencies from CMakeLists.txt file - by [alex1701c](https://github.com/alex1701c)
-- Separate outline color for active and inactive windows - by [OrkenWhite](https://github.com/OrkenWhite)
-- Support for language translations - by [VictorR2007](https://github.com/VictorR2007) (See [How to add more translations?](#how-to-add-more-languages-to-the-translation))
-- Squircle corner shape - by [zxsleebu](https://github.com/zxsleebu) (See [#503](https://github.com/matinlotfali/KDE-Rounded-Corners/pull/503))
-- Linear gradient outlines with two color stops and an adjustable angle (See [#522](https://github.com/matinlotfali/KDE-Rounded-Corners/issues/522))
+<br>
 
-<a href="https://github.com/matinlotfali/KDE-Rounded-Corners/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=matinlotfali/KDE-Rounded-Corners" />
-</a>
+[**Features**](#-features) &nbsp;·&nbsp;
+[**Build**](#-build-from-source) &nbsp;·&nbsp;
+[**Effects**](#-animated-border-effects) &nbsp;·&nbsp;
+[**Music mode**](#-music-reactive-mode-cava) &nbsp;·&nbsp;
+[**Settings**](#-settings) &nbsp;·&nbsp;
+[**Credits**](#-credits)
 
-<a href="https://www.star-history.com/?repos=matinlotfali%2FKDE-Rounded-Corners&type=date&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=matinlotfali/KDE-Rounded-Corners&type=date&theme=dark&legend=bottom-right&sealed_token=9DUsCWHAS0udGRkKebGxco0iQyQVvzr_x4NRLoE-2mmG4xcoo9dAUYq0noXHpWxG3_FKPTUM59KWUrErzQubEI31rn0PQfRrHKvuioUO--BBKd4IYRTdjQ" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=matinlotfali/KDE-Rounded-Corners&type=date&legend=bottom-right&sealed_token=9DUsCWHAS0udGRkKebGxco0iQyQVvzr_x4NRLoE-2mmG4xcoo9dAUYq0noXHpWxG3_FKPTUM59KWUrErzQubEI31rn0PQfRrHKvuioUO--BBKd4IYRTdjQ" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=matinlotfali/KDE-Rounded-Corners&type=date&legend=bottom-right&sealed_token=9DUsCWHAS0udGRkKebGxco0iQyQVvzr_x4NRLoE-2mmG4xcoo9dAUYq0noXHpWxG3_FKPTUM59KWUrErzQubEI31rn0PQfRrHKvuioUO--BBKd4IYRTdjQ" />
- </picture>
-</a>
+</div>
 
-# How to install using unofficial repositories
+---
 
-Launchpad PPA at [matinlotfali/kde-rounded-corners](https://launchpad.net/~matinlotfali/+archive/ubuntu/kde-rounded-corners) for Kubuntu, Ubuntu, and KDE Neon
+## ✦ What is this?
 
-```bash
-sudo add-apt-repository ppa:matinlotfali/kde-rounded-corners
-sudo apt update
-sudo apt install kwin-effect-roundcorners
-```
+A KWin effect that rounds the corners of your windows, draws up to three outlines around them and renders shadows, all in a
+single GPU shader pass so it barely touches performance.
 
-> For the X11 build, use `kwin-effect-roundcorners-x11`. On KDE Neon the packages carry a `-neon` suffix (`kwin-effect-roundcorners-neon`, `kwin-effect-roundcorners-x11-neon`).
+This repository is a **fork** of [matinlotfali/KDE-Rounded-Corners](https://github.com/matinlotfali/KDE-Rounded-Corners).
+On top of everything upstream does, it adds **animated border effects** that can **dance to your music**.
 
-Copr package at [matinlotfali/KDE-Rounded-Corners](https://copr.fedorainfracloud.org/coprs/matinlotfali/KDE-Rounded-Corners)
+> [!IMPORTANT]
+> The packages published by upstream (PPA, Copr, AUR, Nix, `.deb`/`.rpm` downloads) are built from the upstream code and
+> **do not contain the animated effects**. To get them you have to build this fork from source, which takes a couple of minutes.
 
-```bash
-sudo dnf copr enable matinlotfali/KDE-Rounded-Corners
-sudo dnf install kwin-effect-roundcorners # or kwin-effect-roundcorners-x11 
-```
+## ✦ Features
 
-AUR package by [xiota](https://aur.archlinux.org/account/xiota)
+| | |
+|---|---|
+| 🟣 **Rounded corners** | Per‑window corner radius, optional **squircle** corner shape, antialiased on every GPU. |
+| 🔵 **Three outlines** | Primary, secondary and outer outline with solid or **gradient** colors, separate for active and inactive windows. |
+| 🌑 **Shadows** | Native decoration shadows or your own color and size, following the corner shape. |
+| ⚡ **Animated effects** | `Pulse` · `Flame` · `Rainbow` · `Chase` · `Aurora` · `Electric` · `Neon`, drawn on the border in the shader. |
+| 🎧 **Music reactive** | Every effect can swell, brighten and speed up with the music through [cava](https://github.com/karlstav/cava). |
+| 🪟 **Smart exclusions** | Turn rounding or outlines off for maximized, tiled and full‑screen windows. Include or exclude apps by name. |
+| 🔁 **Smooth focus transition** | Outlines and effects fade between active and inactive windows. |
+| 🌍 **Translations** | German, Spanish, Hungarian, Japanese, Dutch, Russian and Chinese. |
 
-```bash
-sudo pamac build kwin-effect-rounded-corners-git # or kwin-effect-rounded-corners-x11-git
-```
+---
 
-NixOS package by [flexagoon](https://github.com/flexagoon)
+## ◆ Build from source
 
-```bash
-nix-env -iA nixos.kde-rounded-corners
-```
-
-# How to build from source code
-
-You need to install development packages for your distribution first:
+Everything below builds **this fork**. You need the development packages for your distribution first.
 
 <details>
-<summary>Debian based (Ubuntu, Kubuntu, KDE Neon)</summary>
+<summary><b>Arch / CachyOS / Manjaro</b></summary>
 
 ```bash
-sudo apt install git cmake g++ extra-cmake-modules kwin-dev qt6-base-private-dev qt6-base-dev-tools libkf6kcmutils-dev libdrm-dev
+sudo pacman -S --needed git cmake extra-cmake-modules base-devel vulkan-headers kwin
 ```
-
 </details>
+
 <details>
-<summary>Fedora</summary>
+<summary><b>Debian · Ubuntu · Kubuntu · KDE Neon</b></summary>
+
+```bash
+sudo apt install git cmake g++ extra-cmake-modules kwin-dev qt6-base-private-dev qt6-base-dev-tools libkf6kcmutils-dev libkf6configwidgets-dev libdrm-dev
+```
+</details>
+
+<details>
+<summary><b>Fedora</b></summary>
 
 ```bash
 sudo dnf install git cmake gcc-c++ extra-cmake-modules kwin-devel kf6-kconfigwidgets-devel libepoxy-devel kf6-kcmutils-devel kf6-ki18n-devel qt6-qtbase-private-devel wayland-devel libdrm-devel
 ```
-
 </details>
-<details>
-<summary>Arch - by <a href="https://github.com/hexa-one">hexa-one</a></summary>
 
-```bash
-sudo pacman -S git cmake extra-cmake-modules base-devel vulkan-headers
-```
-</details>
 <details>
-<summary>OpenSUSE - by <a href="https://github.com/aaronkirschen">aaronkirschen</a></summary>
+<summary><b>openSUSE</b></summary>
 
 ```bash
 sudo zypper in git cmake gcc-c++ kf6-kconfigwidgets-devel kf6-kcmutils-devel kwin6-devel kf6-kwindowsystem-devel qt6-quick-devel qt6-core-private-devel
 ```
-
 </details>
+
 <details>
-<summary>Void</summary>
-  
-  by [lay-by](https://github.com/lay-by) and [tre-flip](https://github.com/tre-flip)
-  
-  ```bash
-  xbps-install git cmake make extra-cmake-modules gettext-devel kwin-devel kf6-kconfigwidgets-devel kf6-kcmutils-devel
-  ```
+<summary><b>Void</b></summary>
+
+```bash
+sudo xbps-install git cmake make extra-cmake-modules gettext-devel kwin-devel kf6-kconfigwidgets-devel kf6-kcmutils-devel
+```
 </details>
 
----
+### 1 · Clone, compile, install
 
-Then clone the source code and compile it:
 ```bash
-git clone https://github.com/matinlotfali/KDE-Rounded-Corners
+git clone https://github.com/SuicideFromVenus/KDE-Rounded-Corners
 cd KDE-Rounded-Corners
-mkdir build
-cd build
+mkdir build && cd build
 cmake ..
-cmake --build . -j
+cmake --build . -j"$(nproc)"
 sudo make install
 ```
 
-<details>
-<summary>Building for X11</summary>
-  
-If you are building for X11, use the command `cmake .. -DKWIN_X11=ON` instead of `cmake ..`
+### 2 · Load it
 
-</details>
-<details>
-<summary>Building for KDE Linux distro</summary>
-
-When building for [KDE Linux](https://community.kde.org/KDE_Linux) or other immutable distributions that do not provide tools like `rpm-ostree`, you cannot write to system paths such as `/usr`. To deploy a plugin in such environments, you need to build it into a user overlay and activate it using `systemd-sysext`.
-
-To ensure the plugin is installed under the correct directory layout expected by KWin, use
-```bash
-cmake .. \
-  -DCMAKE_INSTALL_PREFIX=~/kde/usr \
-  -DKDE_INSTALL_PLUGINDIR=lib/qt6/plugins
-```
-instead of `cmake ..`, and also use `make install` **instead of** `sudo make install`.
-
-Once built, you can prepare the overlay by placing it under `~/kde` and linking it into `/var/lib/extensions/kde`, where `systemd-sysext` expects extension roots to be located. The following command automates that:
-
-```bash
-sh ../tools/deploy-to-overlay.sh
-```
-
-This way, the plugin is installed in a form that `systemd-sysext` can recognize and load, while still preserving the integrity of the immutable root filesystem.
-
-</details>
-
-# How to load or unload the effect
-
-To activate the effect, you can now log out and log back in, or run the command below inside the `build` directory:
+Log out and back in, or load the effect right away from inside the `build` directory:
 
 ```bash
 sh ../tools/load.sh
 ```
 
-To fully uninstall the effect, run the following commands inside the `build` directory:
+Then open **System Settings → Window Management → Desktop Effects → Rounded Corners**.
+
+### Updating the fork
+
+```bash
+cd KDE-Rounded-Corners
+git pull
+cd build
+cmake --build . -j"$(nproc)"
+sudo make install
+sh ../tools/load.sh
+```
+
+### Uninstalling
+
+From inside the `build` directory:
 
 ```bash
 sh ../tools/unload.sh
 sudo make uninstall
 ```
 
-# How to auto-install after KWin update
+<a id="building-for-x11"></a>
+<details>
+<summary><b>Building for X11</b></summary>
 
-After each KWin package update, the effect becomes incompatible. So it won't load without a rebuild.
+Configure with the X11 flag instead of plain `cmake ..`:
 
-As long as the effect is not part of the KWin yet (being discussed
-[here](https://invent.kde.org/plasma/kwin/-/issues/198)), you can automate the re-installation by running the command
-below inside the `build` directory:
+```bash
+cmake .. -DKWIN_X11=ON
+```
+</details>
+
+<details>
+<summary><b>Building for KDE Linux and other immutable distributions</b></summary>
+
+Immutable systems do not let you write to `/usr`, so build into a user overlay and activate it with `systemd-sysext`.
+Configure with
+
+```bash
+cmake .. \
+  -DCMAKE_INSTALL_PREFIX=~/kde/usr \
+  -DKDE_INSTALL_PLUGINDIR=lib/qt6/plugins
+```
+
+and run `make install` **without** `sudo`. Then link the overlay where `systemd-sysext` expects it:
+
+```bash
+sh ../tools/deploy-to-overlay.sh
+```
+</details>
+
+<details>
+<summary><b>Rebuild automatically after KWin updates</b></summary>
+
+An effect plugin only loads into the exact KWin it was built against, so every KWin update needs a rebuild. From inside
+the `build` directory you can automate that:
 
 ```bash
 sh ../tools/install-autorun-test.sh
 ```
 
-The command above adds a `.desktop` file inside the `autorun` directory which checks if the effect is still compatible,
-If it is incompatible, the script will automatically rebuild and reinstall the effect.
+It adds an autostart entry that checks whether the effect is still compatible at login and rebuilds it when it is not.
 
 > [!NOTE]
-> The script uses `qdbus` to show a progress bar. `qdbus` is not installed by default. You need to manually install the package `qtchooser`.
+> The script uses `qdbus` to show a progress bar. If it is missing, install the Qt6 `qdbus` package of your distribution.
+</details>
 
-# How to adjust its settings
+---
 
-You can change the corner radius, outlines, exclusions, and more in:
+## ◆ Animated border effects
 
-> System Settings → Workspace Behavior → Desktop Effects → Rounded Corners
+> **System Settings → Window Management → Desktop Effects → Rounded Corners → Effects tab**
 
-# Extra Tips
+Pick an effect and it is drawn on top of your outlines. It follows the corner radius and the squircle shape, and it respects
+the *disable outline when maximized / tiled / full‑screen* options.
 
-## How to add more languages to the translation
+| Effect | What you get |
+|:--|:--|
+| 💗 **Pulse** | The border and glow breathe between the primary and the secondary color. |
+| 🔥 **Flame** | Noise‑driven flames lick up from the window edge. Primary = flame tips, secondary = hot core. |
+| 🌈 **Rainbow** | One hue wheel wraps once around the border and keeps rotating. Ignores the two colors. |
+| ☄️ **Chase** | A comet of light races clockwise around the border at an even speed. |
+| 🌌 **Aurora** | Soft curtains of both colors drift around the window, each reaching out a different distance. |
+| ⚡ **Electric** | Two crackling arcs wander along the border with a white‑hot core and sudden surges. |
+| 🪧 **Neon** | A glass tube sign: segments buzz, drop out for an instant, and the whole sign stutters now and then. |
 
-Translations are stored in `po/<lang>/kcmcorners.po`. One can copy from other languages and start editing it in a different subdirectory of `po`.
+**Options:** primary and secondary color · speed · intensity · border thickness · glow size · *only animate the active window*
+· *react to music* · music sensitivity.
 
-If the `kcm.ui` changes, a new language template `.pot` can be generated by running the script `tools/generate-messages.sh`.
+> [!TIP]
+> Keep **Only animate the active window** on. Animated effects redraw the window every frame, and with only one window
+> animating the GPU cost stays tiny. The effect fades in and out smoothly as focus changes.
 
-## How to add shadow to windows without decoration (like Steam)
+> [!NOTE]
+> The glow is drawn in the window's shadow area, so its reach is limited by the shadow size of your window decoration.
+> Windows without a shadow only get the border band.
 
-You can add shadows for specific windows using the hack below.
+---
 
-1. In [ System settings ] → [ Window management ] → [ Window rules ] → [ Appearance & Fixes ]:
+## ◆ Music reactive mode (cava)
 
-   **Add [steam] and set [ No titlebar ] and frame to [ No ]**
+Turn on **React to music** in the Effects tab and every effect responds to what you are playing:
 
-2. In [ System settings ] → [ Application Style ] → [ Window decoration ] → [ Breeze theme setting ] → [ Window specific overrides ]:
+- the **glow and the border swell with the bass**,
+- the effect gets **brighter** with the overall loudness,
+- the animation **speeds up** with the music and calms down again in silence.
 
-   **Add [steam] and set [ Hide Window title bar ] to [ Yes ].**
+It works with all seven effects, and **Music sensitivity** scales how strongly it reacts.
 
-After that, the Steam window gets its shadows back.
+**Requirements**
 
-## How to add debug messages
+1. Install [`cava`](https://github.com/karlstav/cava) from your distribution, for example `sudo pacman -S cava` or `sudo apt install cava`,
+   or build it from source.
+2. That's it. The effect starts its own `cava` process with a private configuration, so **your own cava config is never
+   touched**, and stops it again when you turn the option off or unload the effect.
 
-When troubleshooting or reporting an issue, it might be useful to enable Debug logs during the build time using:
+> [!NOTE]
+> Audio is captured through cava's `pulse` input with the default source. That also covers PipeWire through `pipewire-pulse`,
+> which is what most distributions ship. If `cava` is not installed the effect just keeps running normally, and a warning
+> shows up in the KWin log (`sh tools/show-kwin-logs.sh`).
 
-```bash
-cmake .. -DCMAKE_BUILD_TYPE=Debug
-cmake --build . -j
-```
+---
 
-You may also need to add the `default.debug=true` rule in `~/.config/QtProject/qtlogging.ini`. The example of the file content is:
+## ◆ Settings
 
-```ini
-[Rules]
-*.debug=false
-qt.qpa.xcb.xcberror.warning=false
-default.debug=true
-```
+You can change the corner radius, outlines, shadows, squircle shape, effects, exclusions and more in:
 
-After the installation and loading the effect, debug messages would appear in `journalctl`:
+> **System Settings → Window Management → Desktop Effects → Rounded Corners**
 
-```bash
-journalctl -f | grep kwin
-```
+---
 
-or have some colorful logs with
+## ◆ Adding a translation
 
-```bash
-sh ../tools/show-kwin-logs.sh
-```
+Translations live in `po/<lang>/kcmcorners.po`. Copy one of the existing languages into a new `po/<lang>/` directory, translate
+the strings, rebuild, and the new language shows up in the settings page. Pull requests are welcome.
+
+---
+
+## ✦ Credits
+
+This fork stands on the work of many people:
+
+- **[Matin Lotfaliei](https://github.com/matinlotfali)**, author and maintainer of the upstream
+  [KDE‑Rounded‑Corners](https://github.com/matinlotfali/KDE-Rounded-Corners), which this fork is based on.
+- The original [shapecorners](https://sourceforge.net/projects/shapecorners/) and
+  [Alex47's project](https://github.com/alex47/KDE-Rounded-Corners), which upstream grew from.
+- Upstream contributors: [alex1701c](https://github.com/alex1701c) (plugin cleanups),
+  [OrkenWhite](https://github.com/OrkenWhite) (active and inactive outline colors),
+  [VictorR2007](https://github.com/VictorR2007) (translations) and
+  [zxsleebu](https://github.com/zxsleebu) (squircle corners).
+- [**cava**](https://github.com/karlstav/cava) by Karl Stavestrand, the audio visualizer that powers music mode.
+
+<div align="center">
+
+<a href="https://github.com/matinlotfali/KDE-Rounded-Corners/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=matinlotfali/KDE-Rounded-Corners" alt="Upstream contributors" />
+</a>
+
+<br><br>
+
+Licensed under the **GNU GPL v3**, see [LICENSE](LICENSE).
+
+</div>
